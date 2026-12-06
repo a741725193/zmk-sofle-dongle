@@ -37,6 +37,19 @@ manifest:
     - name: zmk-module-runtime-input-processor
       remote: cormoran
       revision: zmk-v0.3.0.0
+    # DYA Studio runtime combo / macro / tap-dance support
+    - name: zmk-feature-custom-settings
+      url: https://github.com/a741725193/zmk-feature-custom-settings
+      revision: zmk-v0.3-compat
+    - name: zmk-feature-runtime-combo
+      remote: cormoran
+      revision: main
+    - name: zmk-feature-runtime-macro
+      remote: cormoran
+      revision: main
+    - name: zmk-feature-runtime-tapdance
+      remote: cormoran
+      revision: main
     - name: zmk-tog-io
       remote: a741725193
       revision: main
