@@ -3,6 +3,10 @@
 
 # Update List
 
+- 2026/12/8
+  1. The OLED screens on both peripheral halves now use a static image instead of an animation to reduce power consumption.
+  2. Supports DYA Studio (v0.3 series).
+
 - 2024/12/21
   1. Added support for zmk-studio (just refresh the left hand to use).
 - 2024/10/24
