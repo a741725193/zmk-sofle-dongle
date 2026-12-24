@@ -6,7 +6,7 @@ config EYELASH_DEBOUNCE_ADJUST
     depends on ZMK_CUSTOM_SETTINGS
     help
       Exposes the key debounce time as the DYA Studio custom setting
-      "debounce"/"ms" (1-20 ms, default 6 ms), applies the runtime value in
+      "debounce"/"ms" (1-20 ms, default 3 ms), applies the runtime value in
       zmk_debounce_update() (when ZMK_DEBOUNCE is enabled) and syncs it to
       the peripheral halves. Also builds the zero-parameter
       eyelash,behavior-debounce-adjust behavior driver used by Debounce +/-.
