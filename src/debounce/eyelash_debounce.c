@@ -24,7 +24,9 @@
 #include <zephyr/sys/util.h>
 
 #include <cormoran/zmk/custom_settings.h>
+#if IS_ENABLED(CONFIG_ZMK_DEBOUNCE)
 #include <zmk/debounce.h>
+#endif
 #include <zmk/event_manager.h>
 
 #if IS_ENABLED(CONFIG_ZMK_CUSTOM_SETTINGS_STUDIO_RPC) && IS_ENABLED(CONFIG_ZMK_STUDIO_RPC)
@@ -199,6 +201,7 @@ ZMK_LISTENER(eyelash_debounce, eyelash_debounce_on_event);
 ZMK_SUBSCRIPTION(eyelash_debounce, zmk_custom_settings_initialized);
 ZMK_SUBSCRIPTION(eyelash_debounce, zmk_custom_setting_changed);
 
+#if IS_ENABLED(CONFIG_ZMK_DEBOUNCE)
 void __real_zmk_debounce_update(struct zmk_debounce_state *state, const bool active,
                                 const int elapsed_ms, const struct zmk_debounce_config *config);
 
@@ -212,5 +215,6 @@ void __wrap_zmk_debounce_update(struct zmk_debounce_state *state, const bool act
 
     __real_zmk_debounce_update(state, active, elapsed_ms, &runtime_config);
 }
+#endif /* CONFIG_ZMK_DEBOUNCE */
 
 #endif /* CONFIG_EYELASH_DEBOUNCE_ADJUST */
